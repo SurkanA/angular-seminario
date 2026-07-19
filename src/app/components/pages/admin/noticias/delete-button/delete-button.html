@@ -1,0 +1,59 @@
+<button
+  type="button"
+  class="btn btn-outline-danger btn-icon-danger rounded-circle d-inline-flex align-items-center justify-content-center p-0"
+  [title]="title()"
+  [attr.aria-label]="title()"
+  [disabled]="isDeleting()"
+  (click)="openConfirm($event)"
+>
+  @if (isDeleting()) {
+    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+  } @else {
+    <i class="fa-solid fa-trash" aria-hidden="true"></i>
+  }
+</button>
+
+@if (isOpen()) {
+  <div
+    class="modal fade show d-block"
+    tabindex="-1"
+    role="dialog"
+    style="background: rgba(43, 53, 49, 0.45)"
+    (click)="cancel($event)"
+  >
+    <div
+      class="modal-dialog modal-dialog-centered"
+      role="document"
+      (click)="$event.stopPropagation()"
+    >
+      <div class="modal-content border-0 rounded-4 shadow-lg text-center p-4">
+        <div
+          class="delete-dialog-icon rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3"
+        >
+          <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+        </div>
+        <h5 id="deleteDialogTitle" class="modal-title mb-2">¿Eliminar esta noticia?</h5>
+        <p class="text-muted mb-4">
+          @if (itemLabel()) {
+            Estás por eliminar <strong>"{{ itemLabel() }}"</strong>. Esta acción no se puede
+            deshacer.
+          } @else {
+            Esta acción no se puede deshacer.
+          }
+        </p>
+        <div class="d-flex gap-3">
+          <button
+            type="button"
+            class="btn btn-outline-secondary flex-fill"
+            (click)="cancel($event)"
+          >
+            Cancelar
+          </button>
+          <button type="button" class="btn btn-danger flex-fill" (click)="confirm($event)">
+            Sí, eliminar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

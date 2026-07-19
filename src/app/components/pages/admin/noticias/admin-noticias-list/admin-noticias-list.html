@@ -1,0 +1,100 @@
+<div class="admin-news-list-page py-5">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between mb-5">
+      <div>
+        <h1 class="display-5 fw-bold page-title m-0">Administración de Noticias</h1>
+        <p class="text-muted m-0">Gestión de novedades de la institución</p>
+      </div>
+    </div>
+
+    <div class="search-bar-container bg-white p-3 mt-4">
+      <div class="input-group search-input-group mx-auto">
+        <input
+          #searchInput
+          type="text"
+          class="form-control search-input"
+          placeholder="Buscar noticias..."
+          [ngModel]="searchQuery()"
+          (keyup.enter)="onSearch(searchInput.value)"
+        />
+        @if (searchQuery()) {
+          <button class="btn btn-outline-secondary" (click)="clearSearch(); searchInput.value = ''">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        }
+        <button
+          class="btn btn-primary px-4 search-submit-btn"
+          (click)="onSearch(searchInput.value)"
+        >
+          <i class="fa-solid fa-magnifying-glass me-2"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-3 overflow-hidden">
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th class="px-4 py-3" style="width: 15%">Fecha</th>
+                <th class="px-4 py-3" style="width: 65%">Título</th>
+                <th class="px-4 py-3 text-end" style="width: 20%">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @if (filteredNews().length > 0) {
+                @for (item of filteredNews(); track item.id) {
+                  <tr>
+                    <td class="px-4 py-3 text-muted">
+                      {{ item.createdAt | date: 'dd/MM/yyyy' }}
+                    </td>
+                    <td class="px-4 py-3">
+                      <div
+                        class="news-title-cell text-truncate font-weight-bold"
+                        [title]="item.title"
+                      >
+                        {{ item.title }}
+                      </div>
+                    </td>
+                    <td class="px-4 py-3 text-end">
+                      <div class="d-flex justify-content-end gap-2">
+                        <a
+                          class="btn btn-sm btn-outline-primary"
+                          title="Editar"
+                          [routerLink]="['/admin/noticias/actualizar', item.id]"
+                        >
+                          <i class="fa-solid fa-pen-to-square"></i>
+                        </a>
+                        <app-delete-button
+                          [itemLabel]="item.title"
+                          [isDeleting]="deletingId() === item.id"
+                          (confirmed)="onDelete(item.id)"
+                        />
+                      </div>
+                    </td>
+                  </tr>
+                }
+              } @else {
+                <tr>
+                  <td colspan="3" class="text-center py-5 text-muted">
+                    <i class="fa-solid fa-folder-open fs-2 mb-2 text-secondary"></i>
+                    <p class="m-0">No se encontraron noticias registradas.</p>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a
+    routerLink="/admin/noticias/crear"
+    class="fab-btn d-flex align-items-center justify-content-center shadow-lg"
+    title="Agregar noticia"
+  >
+    <i class="fa-solid fa-plus fs-4"></i>
+  </a>
+</div>

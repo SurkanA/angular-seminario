@@ -1,0 +1,69 @@
+<footer class="footer">
+  <div class="footer-top container-fluid px-4 px-md-5">
+    <div class="row gx-5 gy-4 justify-content-between justify-content-md-center align-items-start">
+      <div
+        class="col-12 col-md-5 col-lg-4 d-flex flex-column align-items-center text-center align-items-md-start text-md-start"
+      >
+        <div class="footer-brand">
+          <h6>FulboTicias</h6>
+          <div class="social-links d-flex gap-3 mt-3">
+            <a
+              href=""
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              class="social-icon"
+            >
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a
+              href=""
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              class="social-icon"
+            >
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="" aria-label="Correo electrónico" class="social-icon">
+              <i class="fa-solid fa-envelope"></i>
+            </a>
+            <a href="" aria-label="Teléfono" class="social-icon">
+              <i class="fa-solid fa-phone"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-7 col-lg-6">
+        <div class="d-flex flex-wrap gap-5 justify-content-center justify-content-lg-end">
+          <div class="links-col d-flex flex-column gap-2">
+            <h5 class="links-heading">Explorar</h5>
+            <a routerLink="/inicio" class="footer-link">Inicio</a>
+            <a routerLink="/noticias" class="footer-link">Noticias</a>
+          </div>
+          <div class="links-col d-flex flex-column gap-2">
+            <h5 class="links-heading">Soporte</h5>
+            <a routerLink="/contacto" class="footer-link">Contacto</a>
+          </div>
+          <div class="links-col d-flex flex-column gap-2">
+            <h5 class="links-heading">Ubicación</h5>
+            <a
+              href=""
+              target="_blank"
+              rel="noopener noreferrer"
+              class="footer-link d-flex align-items-center gap-2"
+            >
+              <i class="fa-solid fa-map-location-dot"></i>
+              Cómo llegar
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom mt-4 px-4 px-md-5">
+    <div class="d-flex flex-column flex-md-row justify-content-center align-items-center gap-2">
+      <p class="mb-0">&copy; {{ currentYear }} FulboTicias</p>
+    </div>
+  </div>
+</footer>
